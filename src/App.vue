@@ -20,6 +20,7 @@ const deletePlace = (name) => {
   <main>
     <!-- Date -->
     <div class="text-center mb-6">
+      Today is
       {{
         new Date().toLocaleDateString('en-us', {
           weekday: 'long',
