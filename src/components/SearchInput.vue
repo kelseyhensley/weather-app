@@ -26,7 +26,6 @@ const handleSearch = () => {
 }
 
 const getWeather = async (id) => {
-  console.log(id)
   const res = await fetch(
     `http://api.weatherapi.com/v1/forecast.json?key=4957a3775b764ed0b2b210422263011&q=id:${id}&days=3&aqi=no&alerts=no`,
   )
@@ -37,7 +36,6 @@ const getWeather = async (id) => {
 
   searchTerm.query = ''
   searchTerm.results = null
-  console.log(data)
 }
 </script>
 
