@@ -1,21 +1,43 @@
 <script setup>
 import { reactive } from 'vue'
 
+const emit = defineEmits(['place-data'])
+
 const searchTerm = reactive({
   query: '',
   timeout: null,
+  results: null,
 })
 
 const handleSearch = () => {
   clearTimeout(searchTerm.timeout)
   searchTerm.timeout = setTimeout(async () => {
-    const res = await fetch(
-      `http://api.weatherapi.com/v1/search.json?key=4957a3775b764ed0b2b210422263011&q=${searchTerm.query}`,
-    )
+    if (searchTerm.query !== '') {
+      const res = await fetch(
+        `http://api.weatherapi.com/v1/search.json?key=4957a3775b764ed0b2b210422263011&q=${searchTerm.query}`,
+      )
 
-    const data = await res.json()
-    console.log(data)
+      const data = await res.json()
+      searchTerm.results = data
+    } else {
+      searchTerm.results = null
+    }
   }, 500)
+}
+
+const getWeather = async (id) => {
+  console.log(id)
+  const res = await fetch(
+    `http://api.weatherapi.com/v1/forecast.json?key=4957a3775b764ed0b2b210422263011&q=id:${id}&days=3&aqi=no&alerts=no`,
+  )
+
+  const data = await res.json()
+
+  emit('place-data', data)
+
+  searchTerm.query = ''
+  searchTerm.results = null
+  console.log(data)
 }
 </script>
 
@@ -37,8 +59,15 @@ const handleSearch = () => {
     </form>
     <!-- search suggestions -->
     <div class="bg-white my-2 rounded-lg shadow-lg">
-      <div>
-        <button class="px-3 my-2 hover:text-indigo-600 hover:font-bold w-full text-left"></button>
+      <div v-if="searchTerm.results !== null">
+        <div v-for="place in searchTerm.results" :key="place.id">
+          <button
+            @click="getWeather(place.id)"
+            class="px-3 my-2 hover:text-indigo-600 hover:font-bold w-full text-left"
+          >
+            {{ place.name }}, {{ place.region }}, {{ place.country }}
+          </button>
+        </div>
       </div>
     </div>
   </div>

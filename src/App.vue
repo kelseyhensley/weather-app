@@ -1,5 +1,13 @@
 <script setup>
+import { ref } from 'vue'
 import SearchInput from './components/SearchInput.vue'
+import WeatherCard from './components/WeatherCard.vue'
+
+const places = ref([])
+
+const addPlace = (data) => {
+  places.value.push(data)
+}
 </script>
 
 <template>
@@ -18,7 +26,14 @@ import SearchInput from './components/SearchInput.vue'
 
     <!-- Search -->
     <div>
-      <SearchInput />
+      <SearchInput @place-data="addPlace" />
+    </div>
+
+    <!-- Weather Cards -->
+    <div class="grid grid-cols-2 gap-4">
+      <div v-for="(place, idx) in places" :key="idx">
+        <WeatherCard :place="place" />
+      </div>
     </div>
   </main>
 </template>
