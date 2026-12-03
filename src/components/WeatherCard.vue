@@ -90,7 +90,7 @@ const removePlace = (placeName) => {
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.2Ss ease;
+  transition: opacity 0.2s ease;
 }
 
 .fade-enter-from,

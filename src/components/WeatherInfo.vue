@@ -31,7 +31,7 @@ defineProps({
       <!-- Precipitation -->
       <div class="text-center flex-1">
         <i class="fa-solid fa-umbrella mb text-2xl"></i>
-        <p class="text-xl font-bold">{{ place.current.precip_in }}in</p>
+        <p class="text-xl font-bold">{{ place.current.precip_in }} in</p>
         <p>precipitation</p>
       </div>
     </div>
@@ -46,7 +46,7 @@ defineProps({
       <div class="text-center flex-1">
         <i class="fa-solid fa-temperature-half mb text-2xl"></i>
         <p class="text-xl font-bold">{{ Math.round(place.current.feelslike_f) }}</p>
-        <p>Feels</p>
+        <p>feels like</p>
       </div>
       <!-- UV -->
       <div class="text-center flex-1">
@@ -57,7 +57,7 @@ defineProps({
     </div>
     <!-- Last update and delete -->
     <div class="flex justify-between items-center">
-      <h3 class="text-slate-900/50">last update: {{ place.current.last_updated }}</h3>
+      <h3 class="text-slate-900/50">last updated at: {{ place.current.last_updated }}</h3>
       <button @click="$emit('remove-place')">
         <i class="fa-solid fa-trash"></i>
       </button>
