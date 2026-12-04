@@ -1,9 +1,10 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import Borderline from './Borderline.vue'
 import WeatherForecastDay from './WeatherForecastDay.vue'
 import WeatherInfo from './WeatherInfo.vue'
-defineProps({
+
+const props = defineProps({
   place: Object,
 })
 
@@ -15,12 +16,28 @@ const removePlace = (placeName) => {
   emit('delete-place', placeName)
   showDetail.value = false
 }
+
+const RAIN_CODES = [
+  1063, 1150, 1153, 1168, 1171, 1180, 1183, 1186, 1189, 1192, 1195, 1198, 1201, 1240, 1243, 1246,
+  1273, 1276, 1030,
+]
+
+const isRaining = computed(() => {
+  return RAIN_CODES.includes(props.place?.current?.condition?.code)
+})
+const isSunny = computed(() => {
+  return props.place?.current?.condition?.code === 1000 && props.place?.current?.is_day === 1
+})
 </script>
 
 <template>
   <!-- change bg-blue-500 change card bg color-->
   <div
-    :class="place.current.is_day === 1 ? 'bg-day' : 'bg-night'"
+    :class="[
+      place.current.is_day === 1 ? 'bg-day' : 'bg-night',
+      isRaining ? 'bg-rain' : '',
+      isSunny ? 'bg-sunny' : '',
+    ]"
     class="text-white p-10 rounded-lg shadow-lg gap-6 mb-6 relative overflow-hidden"
   >
     <!-- Location & time -->
@@ -88,13 +105,33 @@ const removePlace = (placeName) => {
   background-image: linear-gradient(62deg, #0a2a4a 0%, #270845 100%);
 }
 
+.bg-rain {
+  /* Dark tint + image so white text remains easy to read */
+  /* Needs to be placed below bg-day and bg-night in order to override them */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url('@/assets/avecalvar-windshield-5366584.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-sunny {
+  /* Dark tint + image so white text remains easy to read */
+  /* Needs to be placed below bg-day and bg-night in order to override them */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url('@/assets/pixaline-sun-1987414_640.png');
+  background-size: cover;
+  background-position: center;
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.2s ease;
 }
 
 .fade-enter-from,
-.fade-enter-to {
+.fade-leave-to {
   opacity: 0;
 }
 </style>
