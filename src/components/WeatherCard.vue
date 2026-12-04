@@ -6,9 +6,10 @@ import WeatherInfo from './WeatherInfo.vue'
 
 const props = defineProps({
   place: Object,
+  isSaved: Boolean,
 })
 
-const emit = defineEmits(['delete-place'])
+const emit = defineEmits(['delete-place', 'save-place'])
 
 const showDetail = ref(false)
 
@@ -68,6 +69,18 @@ const isSunny = computed(() => {
 
     <Borderline />
     <!-- add logic to determine what to wear based on temp here ? -->
+
+    <div class="flex justify-center mb-2">
+      <button
+        @click="emit('save-place', place)"
+        class="text-sm px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 transition flex items-center gap-1.5"
+      >
+        <i :class="isSaved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'"></i>
+        {{ isSaved ? 'Saved' : 'Save' }}
+      </button>
+    </div>
+
+    <Borderline />
 
     <!-- forecast -->
     <div v-for="(day, idx) in place.forecast.forecastday" :key="idx">

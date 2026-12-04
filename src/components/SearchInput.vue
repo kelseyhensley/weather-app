@@ -31,8 +31,9 @@ const getWeather = async (id) => {
   )
 
   const data = await res.json()
+  console.log(data)
 
-  emit('place-data', data)
+  emit('place-data', { ...data, placeId: id })
 
   searchTerm.query = ''
   searchTerm.results = null
