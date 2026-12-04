@@ -18,6 +18,7 @@ const removePlace = (placeName) => {
   showDetail.value = false
 }
 
+// rain codes from https://www.weatherapi.com/docs/conditions.json
 const RAIN_CODES = [
   1063, 1150, 1153, 1168, 1171, 1180, 1183, 1186, 1189, 1192, 1195, 1198, 1201, 1240, 1243, 1246,
   1273, 1276, 1030,
@@ -80,6 +81,12 @@ const isSunny = computed(() => {
       </button>
     </div>
 
+    <Borderline />
+    <div>
+      <router-link :to="`/hourly/${place.placeId}`">Hourly</router-link>
+      <br />
+      <router-link :to="`/3-day-forecast/${place.placeId}`">3 Day Forecast</router-link>
+    </div>
     <Borderline />
 
     <!-- forecast -->
