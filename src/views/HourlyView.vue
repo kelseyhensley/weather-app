@@ -49,7 +49,7 @@ onMounted(() => {
   <div>
     <router-link to="/">Back</router-link>
 
-    <div v-if="tempChart && rainChart">
+    <div v-if="tempChart && rainChart" class="max-w-md mx-auto">
       <BarChart :chart-data="tempChart" />
 
       <BarChart :chart-data="rainChart" />

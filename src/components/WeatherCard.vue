@@ -3,6 +3,8 @@ import { ref, computed } from 'vue'
 import Borderline from './Borderline.vue'
 import WeatherForecastDay from './WeatherForecastDay.vue'
 import WeatherInfo from './WeatherInfo.vue'
+import sweaterImg from '@/assets/haninabz-woman-8439003.png'
+import shortsImg from '@/assets/brandonascimento-woman-2233820.jpg'
 
 const props = defineProps({
   place: Object,
@@ -33,7 +35,6 @@ const isSunny = computed(() => {
 </script>
 
 <template>
-  <!-- change bg-blue-500 change card bg color-->
   <div
     :class="[
       place.current.is_day === 1 ? 'bg-day' : 'bg-night',
@@ -63,30 +64,37 @@ const isSunny = computed(() => {
 
     <!-- current weather -->
     <div class="text-center flex-1">
-      <img :src="place.current.condition.icon" alt="icon" width="200" class="mx-auto -mb-10" />
-      <h1 class="text-9xl mb-2">{{ Math.round(place.current.temp_f) }}&deg;</h1>
+      <img :src="place.current.condition.icon" alt="icon" width="150" class="mx-auto -mb-10" />
+      <h1 class="text-8xl mb-2">{{ Math.round(place.current.temp_f) }}&deg;</h1>
       <p class="text-2xl">{{ place.current.condition.text }}</p>
     </div>
+    <Borderline />
 
+    <div>
+      <img
+        :src="place.current.temp_f < 65 ? sweaterImg : shortsImg"
+        class="max-w-[128px] max-h-[128px] mx-auto"
+      />
+    </div>
+    <div class="text-center">
+      {{ place.current.temp_f < 65 ? 'Wear a sweater' : 'Wear some shorts' }}
+    </div>
     <Borderline />
     <!-- add logic to determine what to wear based on temp here ? -->
 
     <div class="flex justify-center mb-2">
-      <button
-        @click="emit('save-place', place)"
-        class="text-sm px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 transition flex items-center gap-1.5"
-      >
-        <i :class="isSaved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'"></i>
+      <button @click="emit('save-place', place)">
         {{ isSaved ? 'Saved' : 'Save' }}
       </button>
     </div>
 
-    <Borderline />
-    <div>
+    <div class="flex justify-center mb-2">
       <router-link :to="`/hourly/${place.placeId}`">Hourly</router-link>
-      <br />
+    </div>
+    <div class="flex justify-center mb-2">
       <router-link :to="`/3-day-forecast/${place.placeId}`">3 Day Forecast</router-link>
     </div>
+
     <Borderline />
 
     <!-- forecast -->
