@@ -20,7 +20,7 @@ const removePlace = (placeName) => {
   showDetail.value = false
 }
 
-// rain codes from https://www.weatherapi.com/docs/conditions.json
+// Rain codes from https://www.weatherapi.com/docs/conditions.json
 const RAIN_CODES = [
   1063, 1150, 1153, 1168, 1171, 1180, 1183, 1186, 1189, 1192, 1195, 1198, 1201, 1240, 1243, 1246,
   1273, 1276, 1030,
