@@ -47,7 +47,9 @@ const isSunny = computed(() => {
     <div class="mb-2 flex justify-between items-center">
       <div class="flex items-center justify-center gap-2">
         <i class="fa-solid fa-location-dot"></i>
-        <h1 class="text-3xl">{{ place.location.name }}</h1>
+        <h1 class="text-1xl">
+          {{ place.location.name }}, {{ place.location.region }}, {{ place.location.country }}
+        </h1>
       </div>
       <div class="flex items-center justify-center gap-2">
         <i class="fa-solid fa-clock"></i>
